@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         YouTube Clean Interface
 // @namespace    https://github.com/OD728
-// @version      1.3.0
-// @description  Hides clutter: sidebar extras (Explore, More from YouTube, Report history, footer), header buttons, video action buttons, AI/transcript extras, and Mixes, music videos and movies in feeds and recommendations.
+// @version      1.4.0
+// @description  Hides clutter: sidebar extras (Explore, More from YouTube, Report history, footer), header buttons, video action buttons, AI/transcript extras, Mixes, music videos and movies in feeds and recommendations, and the "Most relevant" shelf on Subscriptions.
 // @author       OD728
 // @license      MIT
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=youtube.com
@@ -158,6 +158,13 @@
         ytd-browse yt-lockup-view-model:has(badge-shape.ytBadgeShapeCommerce),
         ytd-watch-flexy #secondary yt-lockup-view-model:has(badge-shape.ytBadgeShapeCommerce),
         ytd-watch-flexy #secondary yt-lockup-view-model:has(a[href="/channel/UCuVPpxrm2VAgpH3Ktln4HXg"]) {
+            display: none !important;
+        }
+
+        /* "Most relevant" shelf at the top of Subscriptions. YouTube has no
+           setting for it. Matched by page type, so it works in any language;
+           the normal "Latest" grid below is a different element and stays. */
+        ytd-browse[page-subtype="subscriptions"] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer) {
             display: none !important;
         }
     `;
