@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Clean Interface
 // @namespace    https://github.com/OD728
-// @version      1.4.0
+// @version      1.4.1
 // @description  Hides clutter: sidebar extras (Explore, More from YouTube, Report history, footer), header buttons, video action buttons, AI/transcript extras, Mixes, music videos and movies in feeds and recommendations, and the "Most relevant" shelf on Subscriptions.
 // @author       OD728
 // @license      MIT
@@ -97,21 +97,6 @@
         .ytCollectionsStackCollectionStack1 {
             display: none !important;
         }
-
-        /* YouTube movies ("Free of charge" / price badge, age rating like
-           FSK 12). Their own element, the "Commerce" badge style, or a link
-           to the official "YouTube Movies & TV" channel. */
-        ytd-browse ytd-movie-renderer,
-        ytd-browse ytd-grid-movie-renderer,
-        ytd-watch-flexy ytd-compact-movie-renderer,
-        ytd-rich-item-renderer:has(ytd-movie-renderer),
-        ytd-rich-item-renderer:has(badge-shape.ytBadgeShapeCommerce),
-        ytd-rich-item-renderer:has(a[href="/channel/UCuVPpxrm2VAgpH3Ktln4HXg"]),
-        ytd-browse yt-lockup-view-model:has(badge-shape.ytBadgeShapeCommerce),
-        ytd-watch-flexy #secondary yt-lockup-view-model:has(badge-shape.ytBadgeShapeCommerce),
-        ytd-watch-flexy #secondary yt-lockup-view-model:has(a[href="/channel/UCuVPpxrm2VAgpH3Ktln4HXg"]) {
-            display: none !important;
-        }
     `;
 
     // Mixes, music videos and YouTube movies in the home feed, channel
@@ -158,6 +143,18 @@
         ytd-browse yt-lockup-view-model:has(badge-shape.ytBadgeShapeCommerce),
         ytd-watch-flexy #secondary yt-lockup-view-model:has(badge-shape.ytBadgeShapeCommerce),
         ytd-watch-flexy #secondary yt-lockup-view-model:has(a[href="/channel/UCuVPpxrm2VAgpH3Ktln4HXg"]) {
+            display: none !important;
+        }
+
+        /* Paid channel movies and shows (e.g. Paramount+): a lock badge with
+           the channel name and a "YouTube featured" label, often with no
+           price badge. Matched by the badge styles and the lock icon. */
+        ytd-rich-item-renderer:has(badge-shape.ytBadgeShapePromoted),
+        ytd-rich-item-renderer:has(badge-shape.ytBadgeShapeSimpleBlueIcon path[d^="M6 .5A2.5"]),
+        ytd-browse yt-lockup-view-model:has(badge-shape.ytBadgeShapePromoted),
+        ytd-browse yt-lockup-view-model:has(badge-shape.ytBadgeShapeSimpleBlueIcon path[d^="M6 .5A2.5"]),
+        ytd-watch-flexy #secondary yt-lockup-view-model:has(badge-shape.ytBadgeShapePromoted),
+        ytd-watch-flexy #secondary yt-lockup-view-model:has(badge-shape.ytBadgeShapeSimpleBlueIcon path[d^="M6 .5A2.5"]) {
             display: none !important;
         }
 
