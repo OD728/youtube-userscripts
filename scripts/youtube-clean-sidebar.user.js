@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Clean Interface
 // @namespace    https://github.com/OD728
-// @version      1.4.1
+// @version      1.4.2
 // @description  Hides clutter: sidebar extras (Explore, More from YouTube, Report history, footer), header buttons, video action buttons, AI/transcript extras, Mixes, music videos and movies in feeds and recommendations, and the "Most relevant" shelf on Subscriptions.
 // @author       OD728
 // @license      MIT
@@ -25,21 +25,28 @@
            Sections are recognized by the links inside them, not by their
            titles, so this works in any language. */
 
-        /* "Explore": Music, Movies & TV, Live, Gaming, Podcasts, Memberships */
-        ytd-guide-section-renderer:has(a[href^="/feed/storefront"]),
-        ytd-guide-section-renderer:has(a[href^="/gaming"]),
-        ytd-guide-section-renderer:has(a[href^="/podcasts"]),
+        /* A section is only hidden as a whole if it doesn't also hold Home
+           or Subscriptions: YouTube's newer sidebar can put everything into
+           one section. */
 
-        /* "More from YouTube": Premium, Music, Kids, Labs */
-        ytd-guide-section-renderer:has(a[href*="youtubekids.com"]),
-        ytd-guide-section-renderer:has(a[href="/premium"]),
+        /* "Explore": Music, Movies & TV, Live, Gaming, Podcasts, Memberships
+           "More from YouTube": Premium, Music, Kids, Labs */
+        ytd-guide-section-renderer:has(a[href^="/feed/storefront"], a[href^="/gaming"],
+            a[href^="/podcasts"], a[href*="youtubekids.com"], a[href="/premium"]):not(:has(a[href="/"], a[href^="/feed/subscriptions"])),
+
+        /* The same links as single entries, for when they share a section */
+        ytd-guide-entry-renderer:has(a[href^="/feed/storefront"]),
+        ytd-guide-entry-renderer:has(a[href^="/gaming"]),
+        ytd-guide-entry-renderer:has(a[href^="/podcasts"]),
+        ytd-guide-entry-renderer:has(a[href*="youtubekids.com"]),
+        ytd-guide-entry-renderer:has(a[href="/premium"]),
 
         /* "Report history" entry, plus its section unless Settings is in it too.
            (CSS doesn't allow :has() inside :has().) */
         ytd-guide-entry-renderer:has(a[href^="/reporthistory"]),
         ytd-guide-entry-renderer:has(a[title="Report history"]),
         ytd-guide-entry-renderer:has(a[title="Meldeverlauf"]),
-        ytd-guide-section-renderer:has(a[href^="/reporthistory"]):not(:has(a[href^="/account"])),
+        ytd-guide-section-renderer:has(a[href^="/reporthistory"]):not(:has(a[href="/"], a[href^="/feed/subscriptions"], a[href^="/account"])),
 
         /* Footer: About, Press, Copyright ... Terms, Privacy ... (c) Google LLC */
         ytd-guide-renderer #footer {
