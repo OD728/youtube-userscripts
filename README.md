@@ -19,7 +19,7 @@
 
 | Style | Description |
 | --- | --- |
-| [Clean Interface (CSS)](styles/youtube-clean-interface.user.css) | The Clean Interface hiding plus square thumbnails, flat buttons and a flat search box, with less transparency and blur. CSS for [Stylus](https://github.com/openstyles/stylus): open the file, click **Raw**, and Stylus offers to install it. Use it instead of the Clean Interface script. |
+| [Clean Interface (CSS)](styles/youtube-clean-interface.user.css) | The Clean Interface hiding plus square thumbnails, flat buttons and a flat search box, with less transparency and blur. CSS for [Stylus](https://github.com/openstyles/stylus): open the file, click **Raw**, and Stylus offers to install it. Use it instead of the Clean Interface script. Also on [UserStyles.world](https://userstyles.world/style/22640/youtube-clean-interface). |
 
 ## Install
 
