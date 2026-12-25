@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         YouTube Square & Flat
 @namespace    https://github.com/OD728
-@version      1.0.0
+@version      1.0.1
 @description  Square thumbnails, flat buttons without hover background, and less transparency and blur.
 @author       OD728
 @license      MIT
@@ -125,6 +125,15 @@
     ytd-mini-guide-entry-renderer a:hover,
     ytd-guide-entry-renderer tp-yt-paper-item:hover {
         background-color: transparent !important;
+    }
+
+    /* Search and voice search buttons: no background or outline */
+    .ytSearchboxComponentSearchButton,
+    .ytSearchboxComponentSearchButtonDark,
+    #voice-search-button,
+    #voice-search-button button {
+        background-color: transparent !important;
+        border-color: transparent !important;
     }
 
     .ytp-gradient-top {
