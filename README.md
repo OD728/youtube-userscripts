@@ -19,6 +19,7 @@
 
 | Style | Description |
 | --- | --- |
+| [Clean Interface (CSS)](styles/youtube-clean-interface.user.css) | The Clean Interface script as a userstyle: same hiding, no userscript manager needed. Use one or the other. |
 | [Square & Flat](styles/youtube.user.css) | Squares thumbnails and duration badges, removes the grey pill and hover background from buttons, hides the search, voice search, Create and Notifications buttons, and cuts transparency and blur. CSS for [Stylus](https://github.com/openstyles/stylus): open the file, click **Raw**, and Stylus offers to install it. |
 
 ## Install
