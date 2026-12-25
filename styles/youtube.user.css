@@ -1,8 +1,8 @@
 /* ==UserStyle==
 @name         YouTube Square & Flat
 @namespace    https://github.com/OD728
-@version      1.0.1
-@description  Square thumbnails, flat buttons without hover background, and less transparency and blur.
+@version      1.0.2
+@description  Square thumbnails, flat buttons without hover background, no header buttons, and less transparency and blur.
 @author       OD728
 @license      MIT
 @homepageURL  https://github.com/OD728/youtube-userscripts
@@ -89,7 +89,7 @@
 
     /* ==========================================================
        VISUAL STYLING & TRANSPARENCY
-       (Hiding elements is done by the userscripts:
+       (Most hiding is done by the userscripts:
         Hide Shorts & Playables and Clean Interface.)
        ========================================================== */
 
@@ -127,13 +127,20 @@
         background-color: transparent !important;
     }
 
-    /* Search and voice search buttons: no background or outline */
+    /* Hide header buttons: voice search, search, Create, Notifications,
+       country code (same as the Clean Interface script) */
+    #voice-search-button.ytd-masthead,
+    ytd-masthead ytd-notification-topbar-button-renderer,
+    button[aria-label="Search with your voice"],
+    button[aria-label="Sprachsuche"],
+    button[aria-label="Create"],
+    button[aria-label="Erstellen"],
+    button[aria-label="Notifications"],
+    button[aria-label="Benachrichtigungen"],
+    #country-code,
     .ytSearchboxComponentSearchButton,
-    .ytSearchboxComponentSearchButtonDark,
-    #voice-search-button,
-    #voice-search-button button {
-        background-color: transparent !important;
-        border-color: transparent !important;
+    .ytSearchboxComponentSearchButtonDark {
+        display: none !important;
     }
 
     .ytp-gradient-top {

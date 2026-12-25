@@ -19,7 +19,7 @@
 
 | Style | Description |
 | --- | --- |
-| [Square & Flat](styles/youtube.user.css) | Squares thumbnails and duration badges, removes the grey pill and hover background from buttons, and cuts transparency and blur. CSS for [Stylus](https://github.com/openstyles/stylus): open the file, click **Raw**, and Stylus offers to install it. |
+| [Square & Flat](styles/youtube.user.css) | Squares thumbnails and duration badges, removes the grey pill and hover background from buttons, hides the search, voice search, Create and Notifications buttons, and cuts transparency and blur. CSS for [Stylus](https://github.com/openstyles/stylus): open the file, click **Raw**, and Stylus offers to install it. |
 
 ## Install
 
