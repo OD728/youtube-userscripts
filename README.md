@@ -15,6 +15,13 @@
 | [Clean Interface](scripts/youtube-clean-sidebar.user.js) | Hides clutter: sidebar extras (Explore, More from YouTube, Report history, footer), header buttons (voice search, Create, Notifications), video action buttons (Join, Share, Save, Download…), AI/transcript extras, and Mix playlists, music videos and YouTube movies (including paid-channel ones like Paramount+) (including paid-channel ones like Paramount+) in the home feed, channel pages and watch-page sidebar (search results still show them), and the "Most relevant" shelf on the Subscriptions page. Works with YouTube in English and German. |
 | [Country Flag](scripts/youtube-country-flag.user.js) | Shows the creator's country flag next to video titles, or 🌐 if the creator hasn't set a country. |
 
+## Style
+
+| Style | Description |
+| --- | --- |
+| [Clean Interface (CSS)](styles/youtube-clean-interface.user.css) | The Clean Interface script as a userstyle: same hiding, no userscript manager needed. Use one or the other. |
+| [Square & Flat](styles/youtube.user.css) | Squares thumbnails and duration badges, removes the grey pill and hover background from buttons, hides the search, voice search, Create and Notifications buttons, and cuts transparency and blur. CSS for [Stylus](https://github.com/openstyles/stylus): open the file, click **Raw**, and Stylus offers to install it. |
+
 ## Install
 
 1. Install a userscript manager extension (e.g. Tampermonkey).
