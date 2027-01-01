@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         YouTube Clean Interface
 // @namespace    https://github.com/OD728
-// @version      1.4.2
-// @description  Hides clutter: sidebar extras (Explore, More from YouTube, Report history, footer), header buttons, video action buttons, AI/transcript extras, Mixes, music videos and movies in feeds and recommendations, and the "Most relevant" shelf on Subscriptions.
+// @version      1.5.0
+// @description  Square thumbnails, flat buttons and search box, and hides clutter: sidebar extras (Explore, More from YouTube, Report history, footer), header buttons, video action buttons, AI/transcript extras, Mixes, music videos and movies in feeds and recommendations, and the "Most relevant" shelf on Subscriptions.
 // @author       OD728
 // @license      MIT
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=youtube.com
@@ -173,7 +173,174 @@
         }
     `;
 
+    // The looks, same as in styles/youtube-clean-interface.user.css.
+    const lookCss = `
+        /* ==========================================================
+           SQUARE CORNERS
+           Thumbnails, hover previews and duration badges are squared.
+           Optional blocks at the end of this section are commented out;
+           remove the surrounding comment markers to enable them.
+           ========================================================== */
+
+        /* Video / playlist thumbnails (home, search, sidebar, watch page) */
+        ytd-thumbnail,
+        ytd-thumbnail a.yt-simple-endpoint,
+        ytd-thumbnail yt-image,
+        ytd-thumbnail img,
+        ytd-playlist-thumbnail,
+        ytd-playlist-thumbnail yt-image,
+        ytd-playlist-thumbnail img,
+        ytd-moving-thumbnail-renderer,
+        yt-thumbnail-view-model,
+        yt-thumbnail-view-model img,
+        yt-collection-thumbnail-view-model,
+        [class*="ytThumbnailViewModel"],
+        [class*="yt-thumbnail-view-model"],
+        .yt-lockup-view-model__content-image,
+        .ytLockupViewModelContentImage,
+        .ytThumbnailOverlayProgressBarHost,
+        .yt-thumbnail-bottom-overlay-view-model {
+            border-radius: 0 !important;
+        }
+
+        /* Inline hover preview (video plays when hovering a thumbnail) */
+        ytd-video-preview,
+        #video-preview,
+        #media-container.ytd-video-preview,
+        #player-container.ytd-video-preview {
+            border-radius: 0 !important;
+        }
+
+        /* Cards and lockups (hover highlight, containers) */
+        ytd-rich-item-renderer,
+        ytd-rich-grid-media,
+        ytd-compact-video-renderer,
+        ytd-video-renderer,
+        .yt-lockup-view-model,
+        .ytLockupViewModelHost {
+            border-radius: 0 !important;
+        }
+
+        /* Duration / overlay badges on thumbnails (e.g. "31:41") */
+        .yt-badge-shape,
+        .badge-shape-wiz,
+        .yt-thumbnail-overlay-badge-view-model,
+        .ytThumbnailOverlayBadgeViewModelHost {
+            border-radius: 0 !important;
+        }
+
+        /* OPTIONAL: square the main video player too
+        #movie_player,
+        .html5-video-player,
+        .html5-video-container,
+        video.html5-main-video,
+        ytd-player,
+        #player-container-outer,
+        #player-container-inner {
+            border-radius: 0 !important;
+        }
+        */
+
+        /* OPTIONAL: square channel avatars too
+        yt-img-shadow,
+        #avatar,
+        .yt-spec-avatar-shape,
+        .yt-spec-avatar-shape__image {
+            border-radius: 0 !important;
+        }
+        */
+
+        /* ==========================================================
+           VISUAL STYLING & TRANSPARENCY
+           ========================================================== */
+
+        .ytd-rich-item-renderer-highlight {
+            background-color: unset !important;
+            box-shadow: unset !important;
+        }
+
+        #description.ytd-watch-metadata,
+        ytd-rich-metadata-renderer {
+            background: transparent !important;
+            background-color: transparent !important;
+        }
+
+        /* Flat buttons: no grey pill or outline */
+        .yt-spec-button-shape-next--mono.yt-spec-button-shape-next--tonal,
+        .yt-spec-button-shape-next--overlay.yt-spec-button-shape-next--tonal,
+        .ytSpecButtonShapeNextMono.ytSpecButtonShapeNextTonal,
+        .ytSpecButtonShapeNextOverlay.ytSpecButtonShapeNextTonal {
+            background-color: transparent !important;
+            border-color: transparent !important;
+        }
+
+        /* The glossy edge and the hover glow on buttons */
+        .contribYtLightShapeHost,
+        .ytSpecTouchFeedbackShapeHoverEffect {
+            display: none !important;
+        }
+
+        /* No background on hover (buttons and left sidebar) */
+        .ytSpecButtonShapeNextHost.ytSpecButtonShapeNextMono:not(.ytSpecButtonShapeNextFilled):hover,
+        ytd-mini-guide-entry-renderer:hover,
+        ytd-mini-guide-entry-renderer a:hover,
+        ytd-guide-entry-renderer tp-yt-paper-item:hover {
+            background-color: transparent !important;
+        }
+
+        .ytp-gradient-top {
+            background-image: unset !important;
+        }
+
+        .ytp-gradient-bottom {
+            display: initial !important;
+        }
+
+        * {
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+        }
+
+        #frosted-glass {
+            background: transparent;
+        }
+
+        .yt-interaction.down {
+            background: transparent;
+        }
+
+        .stroke.yt-interaction {
+            border: unset !important;
+        }
+
+        .fill.yt-interaction {
+            background-color: transparent;
+        }
+
+        .yt-interaction.down .fill.yt-interaction {
+            opacity: 0;
+        }
+
+        .ytSearchboxComponentInputWrapper,
+        .ytSearchboxComponentInputContainer,
+        .ytSearchboxComponentInputBox,
+        .ytSearchboxComponentInputBoxDark,
+        .shopping-timely-shelf {
+            background: transparent !important;
+            background-color: transparent !important;
+        }
+
+        .ytSearchboxComponentInputContainer {
+            border: none !important;
+            box-shadow: none !important;
+        }
+
+        .ytSearchboxComponentInputBox {
+            border: none !important;
+        }
+    `;
+
     const style = document.createElement('style');
-    style.textContent = css + feedCss;
+    style.textContent = lookCss + css + feedCss;
     (document.head || document.documentElement).appendChild(style);
 })();
