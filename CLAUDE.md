@@ -16,7 +16,7 @@ New versions go on the **`improvements`** branch and are merged to `main` only a
 
 - YouTube is a single-page app: page load fires once, so re-run on navigation (`yt-navigate-finish`, as Country Flag, Default 1440p and Hide Shorts do) or use CSS / a MutationObserver.
 - Selectors break often; prefer YouTube's custom element names and stable attributes over generated classes.
-- Hiding rules live in the scripts (Hide Shorts & Playables, Clean Interface). The only userstyle is `styles/youtube-clean-interface.user.css` (Stylus): the looks plus a copy of the Clean Interface CSS, so change the hiding rules in both together. Bump its `@version` on every change too.
+- Hiding rules live in the scripts (Hide Shorts & Playables, Clean Interface). The only userstyle is `styles/youtube-clean-interface.user.css` (Stylus): the same looks and hiding CSS as the Clean Interface script, so change rules in both together. Bump its `@version` on every change too.
 - Country Flag sends video IDs to `channel-info.pages.dev` and caches 7 days; the README's privacy note must stay accurate.
 
 ## README

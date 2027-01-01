@@ -12,14 +12,14 @@
 | [5 Row](scripts/youtube-5-row.user.js) | Shows 5 videos per row on the home and subscriptions grids. CSS only. |
 | [Hide Members Only](scripts/youtube-hide-members-only.user.js) | Hides "Members only" and "Members first" videos from grids and lists. Based on a script by Superflyin. |
 | [Hide Shorts & Playables](scripts/youtube-hide-shorts-playables.user.js) | Hides Shorts (shelves, results, menu entry, channel tab), the YouTube Playables games shelf, and YouTube promos and ads: "YouTube featured" shelves, Premium banners and pop-ups, sponsored items, ad panels, merch and ticket shelves. Shorts links open as normal videos. |
-| [Clean Interface](scripts/youtube-clean-sidebar.user.js) | Hides clutter: sidebar extras (Explore, More from YouTube, Report history, footer), header buttons (voice search, Create, Notifications), video action buttons (Join, Share, Save, Download…), AI/transcript extras, and Mix playlists, music videos and YouTube movies (including paid-channel ones like Paramount+) (including paid-channel ones like Paramount+) in the home feed, channel pages and watch-page sidebar (search results still show them), and the "Most relevant" shelf on the Subscriptions page. Works with YouTube in English and German. |
+| [Clean Interface](scripts/youtube-clean-sidebar.user.js) | Square thumbnails, flat buttons, a flat search box and less transparency and blur. Also hides clutter: sidebar extras (Explore, More from YouTube, Report history, footer), header buttons (voice search, Create, Notifications), video action buttons (Join, Share, Save, Download…), AI/transcript extras, and Mix playlists, music videos and YouTube movies (including paid-channel ones like Paramount+) in the home feed, channel pages and watch-page sidebar (search results still show them), and the "Most relevant" shelf on the Subscriptions page. Works with YouTube in English and German. |
 | [Country Flag](scripts/youtube-country-flag.user.js) | Shows the creator's country flag next to video titles, or 🌐 if the creator hasn't set a country. |
 
 ## Style
 
 | Style | Description |
 | --- | --- |
-| [Clean Interface (CSS)](styles/youtube-clean-interface.user.css) | The Clean Interface hiding plus square thumbnails, flat buttons and a flat search box, with less transparency and blur. CSS for [Stylus](https://github.com/openstyles/stylus): open the file, click **Raw**, and Stylus offers to install it. Use it instead of the Clean Interface script. Also on [UserStyles.world](https://userstyles.world/style/22640/youtube-clean-interface). |
+| [Clean Interface (CSS)](styles/youtube-clean-interface.user.css) | The same looks and hiding as the Clean Interface script, as CSS for [Stylus](https://github.com/openstyles/stylus): open the file, click **Raw**, and Stylus offers to install it. Use it instead of the Clean Interface script. Also on [UserStyles.world](https://userstyles.world/style/22640/youtube-clean-interface). |
 
 ## Install
 
